@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "vault:hash": "node scripts/hash-password.mjs",
     "vault:sync": "node scripts/sync-to-supabase.mjs"
   },
   "dependencies": {

@@ -4,14 +4,13 @@ import { z } from "zod";
 import {
   checkRateLimit,
   createSessionToken,
-  getExpectedHashForId,
   getVaultEntry,
   getVaultMode,
-  hasCustomDocPassword,
+  isPasswordConfigured,
   readSessionToken,
   resetRateLimit,
   VAULT_COOKIE_NAME,
-  verifyScryptPassword,
+  verifyVaultPassword,
 } from "@/lib/vault";
 
 export const dynamic = "force-dynamic";
@@ -44,11 +43,11 @@ export async function POST(request: Request) {
   }
 
   const mode = getVaultMode();
-  if (mode === "unconfigured") {
+  if (!isPasswordConfigured() || mode === "unconfigured") {
     return NextResponse.json(
       {
         error:
-          "Vault password is not configured on the server yet. Set VAULT_PASSWORD_HASH and VAULT_SESSION_SECRET in .env.local (or Vercel Environment Variables).",
+          "Vault password is not configured on the server yet. Set VAULT_PASSWORD in .env.local (or Vercel Environment Variables).",
       },
       { status: 503 }
     );
@@ -67,16 +66,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const expectedHash = getExpectedHashForId(id);
-  if (!expectedHash) {
-    return NextResponse.json(
-      { error: "No password configured for this document." },
-      { status: 503 }
-    );
-  }
-
-  const valid = verifyScryptPassword(password, expectedHash);
-  if (!valid) {
+  if (!verifyVaultPassword(password)) {
     return NextResponse.json(
       { error: "Incorrect password. Access denied." },
       { status: 401 }
@@ -85,19 +75,16 @@ export async function POST(request: Request) {
 
   resetRateLimit(rateKey);
 
-  // Merge newly unlocked ID into the signed HttpOnly cookie.
-  // If using master password (no per-doc override), we still explicitly grant the requested doc ID
-  // so every protected item verifies cleanly server-side.
+  // Merge newly unlocked ID into the signed HttpOnly session cookie.
   const cookieStore = await cookies();
   const existingSession = readSessionToken(cookieStore.get(VAULT_COOKIE_NAME)?.value);
   const nextIds = new Set<string>(existingSession?.ids ?? []);
   nextIds.add(id);
 
-  // For better UX when using a shared master password, keep track of unlocked IDs explicitly.
   const token = createSessionToken(Array.from(nextIds));
   if (!token) {
     return NextResponse.json(
-      { error: "Server session secret is not configured." },
+      { error: "Vault password is not configured on the server yet." },
       { status: 503 }
     );
   }
@@ -107,7 +94,6 @@ export async function POST(request: Request) {
       unlocked: true,
       id: entry.id,
       title: entry.title,
-      customPassword: hasCustomDocPassword(id),
       fileUrl: `/api/vault/file/${encodeURIComponent(entry.id)}`,
       downloadUrl: `/api/vault/file/${encodeURIComponent(entry.id)}?download=1`,
       unlockedIds: Array.from(nextIds),

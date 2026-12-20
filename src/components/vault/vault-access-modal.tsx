@@ -233,8 +233,7 @@ export function VaultAccessModal({
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       This file is protected outside the public folder. Your
-                      password is verified securely on the server using salted{" "}
-                      <code className="font-mono">scrypt</code> hashing before a
+                      password is verified securely on the server before a
                       short-lived access session is granted.
                     </p>
                   </div>

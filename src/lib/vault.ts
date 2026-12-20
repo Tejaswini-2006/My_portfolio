@@ -76,44 +76,33 @@ export function getVaultEntry(id: string): VaultEntry | null {
   return null;
 }
 
-function getPerDocPasswordHashes(): Record<string, string> {
-  const raw = process.env.VAULT_DOC_PASSWORDS_JSON;
-  if (!raw || raw.trim() === "" || raw.trim() === "{}") return {};
-  try {
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      return parsed as Record<string, string>;
-    }
-    return {};
-  } catch {
-    return {};
-  }
+function getMasterPassword(): string | null {
+  const raw = process.env.VAULT_PASSWORD;
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  return trimmed.length > 0 ? trimmed : null;
 }
 
-export function getExpectedHashForId(id: string): string | null {
-  const perDoc = getPerDocPasswordHashes();
-  if (typeof perDoc[id] === "string" && perDoc[id].startsWith("scrypt$")) {
-    return perDoc[id];
-  }
-  const master = process.env.VAULT_PASSWORD_HASH;
-  if (master && master.startsWith("scrypt$")) {
-    return master;
-  }
-  return null;
+export function isPasswordConfigured(): boolean {
+  return Boolean(getMasterPassword());
 }
 
-export function isPasswordConfigured(id?: string): boolean {
-  if (id) return Boolean(getExpectedHashForId(id));
-  const master = process.env.VAULT_PASSWORD_HASH;
-  if (master && master.startsWith("scrypt$")) return true;
-  return Object.keys(getPerDocPasswordHashes()).length > 0;
+export function isStorageConfigured(): boolean {
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (supabaseUrl && serviceKey) return true;
+  const localRoot = path.join(process.cwd(), "private-vault");
+  return fs.existsSync(localRoot);
 }
 
 export function getVaultMode(): VaultMode {
-  if (!isPasswordConfigured() || !getSessionSecret()) {
+  if (!isPasswordConfigured()) {
     return "unconfigured";
   }
-  if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (
+    process.env.SUPABASE_URL?.trim() &&
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+  ) {
     return "supabase";
   }
   const localRoot = path.join(process.cwd(), "private-vault");
@@ -123,64 +112,60 @@ export function getVaultMode(): VaultMode {
   return "unconfigured";
 }
 
-function getSessionSecret(): string | null {
-  const secret = process.env.VAULT_SESSION_SECRET;
-  if (!secret || secret.length < 16) return null;
-  return secret;
+/**
+ * Verifies the submitted password against VAULT_PASSWORD on the server
+ * using SHA-256 digests and constant-time comparison.
+ */
+export function verifyVaultPassword(password: string): boolean {
+  const master = getMasterPassword();
+  if (!master) return false;
+  const submittedDigest = crypto.createHash("sha256").update(password).digest();
+  const expectedDigest = crypto.createHash("sha256").update(master).digest();
+  return crypto.timingSafeEqual(submittedDigest, expectedDigest);
 }
 
 /**
- * Verifies a plaintext password against a stored `scrypt$<saltHex>$<hashHex>` hash
- * using constant-time comparison.
+ * Derives an HMAC-SHA256 signing key directly from VAULT_PASSWORD so no
+ * separate session secret environment variable is needed. Changing
+ * VAULT_PASSWORD automatically invalidates existing session cookies.
  */
-export function verifyScryptPassword(password: string, storedHash: string): boolean {
-  const parts = storedHash.split("$");
-  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
-  const [, saltHex, hashHex] = parts;
-  if (!saltHex || !hashHex) return false;
-  try {
-    const expected = Buffer.from(hashHex, "hex");
-    const actual = crypto.scryptSync(password, saltHex, expected.length);
-    if (expected.length !== actual.length) return false;
-    return crypto.timingSafeEqual(expected, actual);
-  } catch {
-    return false;
-  }
+function getSigningKey(): Buffer | null {
+  const master = getMasterPassword();
+  if (!master) return null;
+  return crypto
+    .createHash("sha256")
+    .update(`tr-vault-session-v1:${master}`)
+    .digest();
 }
 
-export function hasCustomDocPassword(id: string): boolean {
-  const perDoc = getPerDocPasswordHashes();
-  return typeof perDoc[id] === "string" && perDoc[id].startsWith("scrypt$");
-}
-
-function signPayload(payloadB64: string, secret: string): string {
-  return crypto.createHmac("sha256", secret).update(payloadB64).digest("base64url");
+function signPayload(payloadB64: string, key: Buffer): string {
+  return crypto.createHmac("sha256", key).update(payloadB64).digest("base64url");
 }
 
 export function createSessionToken(ids: string[]): string | null {
-  const secret = getSessionSecret();
-  if (!secret) return null;
+  const key = getSigningKey();
+  if (!key) return null;
   const uniqueIds = Array.from(new Set(ids)).slice(0, MAX_GRANTED_IDS);
   const payload: SessionPayload = {
     ids: uniqueIds,
     exp: Date.now() + SESSION_TTL_MS,
   };
   const payloadB64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
-  const sig = signPayload(payloadB64, secret);
+  const sig = signPayload(payloadB64, key);
   return `${payloadB64}.${sig}`;
 }
 
 export function readSessionToken(token: string | undefined): SessionPayload | null {
   if (!token) return null;
-  const secret = getSessionSecret();
-  if (!secret) return null;
+  const key = getSigningKey();
+  if (!key) return null;
   const dot = token.indexOf(".");
   if (dot === -1) return null;
   const payloadB64 = token.slice(0, dot);
   const sig = token.slice(dot + 1);
   if (!payloadB64 || !sig) return null;
 
-  const expectedSig = signPayload(payloadB64, secret);
+  const expectedSig = signPayload(payloadB64, key);
   try {
     const a = Buffer.from(sig, "utf8");
     const b = Buffer.from(expectedSig, "utf8");
@@ -209,9 +194,9 @@ export async function createSupabaseSignedUrl(
   storagePath: string,
   downloadFilename?: string
 ): Promise<{ url: string | null; error: string | null }> {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const bucket = process.env.SUPABASE_VAULT_BUCKET || "portfolio-vault";
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const bucket = process.env.SUPABASE_VAULT_BUCKET?.trim() || "portfolio-vault";
 
   if (!supabaseUrl || !serviceKey) {
     return { url: null, error: "Supabase credentials not configured." };

@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
   getVaultMode,
-  isPasswordConfigured,
   readSessionToken,
   VAULT_COOKIE_NAME,
 } from "@/lib/vault";
@@ -13,11 +12,12 @@ export async function GET() {
   const cookieStore = await cookies();
   const token = cookieStore.get(VAULT_COOKIE_NAME)?.value;
   const session = readSessionToken(token);
+  const mode = getVaultMode();
 
   return NextResponse.json(
     {
-      mode: getVaultMode(),
-      configured: isPasswordConfigured(),
+      mode,
+      configured: mode !== "unconfigured",
       unlockedIds: session?.ids ?? [],
       expiresAt: session?.exp ?? null,
     },

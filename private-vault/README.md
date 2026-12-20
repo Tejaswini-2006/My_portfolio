@@ -33,4 +33,4 @@ For production deployment:
 1. Create a **private** Supabase Storage bucket (default name: `portfolio-vault`).
 2. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `SUPABASE_VAULT_BUCKET` in `.env.local`.
 3. Run `npm run vault:sync` to upload all files from `private-vault/` to the private bucket.
-4. Set `VAULT_PASSWORD_HASH` (or per-document `VAULT_DOC_PASSWORDS_JSON`) and `VAULT_SESSION_SECRET` in Vercel Environment Variables.
+4. Set `VAULT_PASSWORD` in Vercel Environment Variables.

@@ -124,14 +124,14 @@ export function CertificatesVault({ items }: { items: CertificateItem[] }) {
               {vaultMode === "supabase"
                 ? "Protected via Supabase Storage Private Bucket & Signed URLs"
                 : vaultMode === "local"
-                  ? "Protected via Local Private Vault & Server-Side scrypt Verification"
+                  ? "Protected via Local Private Vault & Server-Side Verification"
                   : vaultMode === "unconfigured"
                     ? "Vault Password Not Configured Yet"
                     : "Checking server-side vault status..."}
             </p>
             <p className="mt-0.5 opacity-85">
               {vaultMode === "unconfigured"
-                ? "Set VAULT_PASSWORD_HASH and VAULT_SESSION_SECRET in .env.local (run `npm run vault:hash -- \"YourPassword\"`). Originals are never stored in public/."
+                ? "Set VAULT_PASSWORD in .env.local (or Vercel Environment Variables) and restart the server. Originals are never stored in public/."
                 : "Original certificate PDFs & images live outside public/. Hover a card (or tap info on mobile) to preview metadata, and click to unlock."}
             </p>
           </div>

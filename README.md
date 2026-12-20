@@ -12,8 +12,7 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
   - Folder-style category tabs (`Hackathons`, `Internships`, `Workshops & Training`, `Courses`, `Technical Events`, `Achievements & LOR`).
   - Search, year filter, and Grid/List toggle.
   - Hover metadata tooltip (desktop) and tap info button (mobile).
-  - **Real server-side password protection** — original files live in `private-vault/` (never in `public/`), verified via salted `scrypt` hashes + timing-safe comparison, issuing short-lived `HttpOnly` HMAC-signed session cookies (or **Supabase Storage signed URLs** in production).
-  - Supports **per-document passwords** via `VAULT_DOC_PASSWORDS_JSON`.
+  - **Server-side password protection** — original files live in `private-vault/` (never in `public/`), verified server-side against a single `VAULT_PASSWORD` environment variable using constant-time comparison, issuing short-lived `HttpOnly` HMAC-signed session cookies (or **Supabase Storage signed URLs** in production).
 - **Documents Folder (`/documents`)**: Organized tabs (`Resume`, `Academic`, `Project-Reports`, `Research-Papers`, `Presentations`, `Other`). Resume is publicly downloadable; academic records require server-side unlock.
 - **Achievements Timeline (`/achievements`)**: Vertical chronological timeline with category filters and deep links into protected certificates.
 - **Contact Form (`/contact`)**: Client + server Zod validation, honeypot spam protection, rate limiting, and optional **Resend** email delivery.
@@ -24,7 +23,7 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
 > **Important:**
 > - Your original local folders `my document/` and `certificate/` are **gitignored** and excluded from version control so sensitive personal/government IDs are never pushed to GitHub or deployed publicly.
 > - Protected certificates and academic records are copied into `private-vault/` (outside `public/`), also gitignored.
-> - Never store plaintext passwords in source code. Always use salted `scrypt` hashes in `.env.local` or Vercel Environment Variables.
+> - Never hardcode `VAULT_PASSWORD` in source code. Always configure it in `.env.local` (local) or Vercel Environment Variables (production).
 > - Please review the email address on your resume (`tejawinirakhunde06@gmail.com` vs `tejaswinirakhunde06@gmail.com`) in `src/data/profile.ts` before publishing.
 
 ## Tech Stack
@@ -47,7 +46,7 @@ src/
       contact/route.ts        # Validated contact endpoint (+ optional Resend)
       vault/
         status/route.ts       # Vault mode & unlocked session IDs
-        unlock/route.ts       # Scrypt verification + HttpOnly cookie grant
+        unlock/route.ts       # Server-side password check + HttpOnly cookie grant
         lock/route.ts         # Clears vault session cookie
         file/[id]/route.ts    # Streams private-vault/ OR 302 Supabase signed URL
     about/page.tsx
@@ -112,7 +111,6 @@ private-vault/                # GITIGNORED — never publicly served!
     other/
 scripts/
   generate-assets.mjs         # Regenerate SVG thumbnails/avatar placeholder
-  hash-password.mjs           # Generate salted scrypt hashes for .env
   sync-to-supabase.mjs        # Upload private-vault/ to Supabase private bucket
 ```
 
@@ -128,16 +126,11 @@ scripts/
    ```bash
    cp .env.example .env.local
    ```
-   Generate a salted password hash and session secret:
-   ```bash
-   npm run vault:hash -- "YourStrongVaultPassword"
-   ```
-   Paste `VAULT_PASSWORD_HASH` and `VAULT_SESSION_SECRET` into `.env.local`.
-
-   *(Optional)* For different passwords on specific documents, generate hashes and add them as JSON in `VAULT_DOC_PASSWORDS_JSON`:
+   Set a single master password for both `/certificates` and `/documents`:
    ```env
-   VAULT_DOC_PASSWORDS_JSON={"cyberthon-2026":"scrypt$...","academic-fy-result":"scrypt$..."}
+   VAULT_PASSWORD=your-strong-vault-password
    ```
+   *(Avoid unescaped `$` characters in `.env.local`, as Next.js treats `$` as variable expansion.)*
 
 3. **Run development server**
    ```bash
@@ -186,9 +179,7 @@ Because Vercel serverless functions do not include gitignored local `private-vau
 2. Import the repository in [Vercel](https://vercel.com/new).
 3. Add Environment Variables in **Project Settings → Environment Variables**:
    - `NEXT_PUBLIC_SITE_URL` (your Vercel URL, e.g. `https://tejaswini-rakhunde.vercel.app`)
-   - `VAULT_PASSWORD_HASH`
-   - `VAULT_SESSION_SECRET`
-   - `VAULT_DOC_PASSWORDS_JSON` *(optional)*
+   - `VAULT_PASSWORD`
    - `SUPABASE_URL`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `SUPABASE_VAULT_BUCKET=portfolio-vault`

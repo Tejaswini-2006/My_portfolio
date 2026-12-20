@@ -226,7 +226,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-teal-300" />
-                    <span>Scrypt-hashed server-side verification</span>
+                    <span>Server-side password verification</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <FileText className="h-4 w-4 text-teal-300" />
