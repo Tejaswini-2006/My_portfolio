@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Download,
+  Eye,
   Github,
   Linkedin,
   Mail,
@@ -83,8 +84,18 @@ export function HeroSection() {
 
             <a
               href={profile.resumeUrl}
-              download="Tejaswini_Rakhunde_ATS_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
+            >
+              <Eye className="h-4 w-4" />
+              <span>View Resume</span>
+            </a>
+
+            <a
+              href={profile.resumeUrl}
+              download="Tejaswini_Rakhunde_ATS_Resume.pdf"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
             >
               <Download className="h-4 w-4" />
               <span>Download Resume</span>

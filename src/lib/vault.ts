@@ -2,7 +2,6 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { certificates } from "@/data/certificates";
 import { documents } from "@/data/documents";
 import type { VaultMode } from "@/types/portfolio";
 
@@ -51,18 +50,11 @@ export function resetRateLimit(key: string): void {
 }
 
 export function getVaultEntry(id: string): VaultEntry | null {
-  const cert = certificates.find((c) => c.id === id);
-  if (cert) {
-    return {
-      id: cert.id,
-      title: cert.title,
-      storagePath: cert.storagePath,
-      mimeType: cert.mimeType,
-      fileType: cert.fileType,
-      protected: cert.protected,
-    };
-  }
-  const doc = documents.find((d) => d.id === id && d.storagePath && !d.isPlaceholder);
+  // STRICT SEPARATION: Only protected PERSONAL DOCUMENTS are served through
+  // the vault API. Certificates are publicly accessible under /documents/certificates/.
+  const doc = documents.find(
+    (d) => d.id === id && d.protected && d.storagePath && !d.isPlaceholder
+  );
   if (doc && doc.storagePath) {
     return {
       id: doc.id,
@@ -70,7 +62,7 @@ export function getVaultEntry(id: string): VaultEntry | null {
       storagePath: doc.storagePath,
       mimeType: doc.mimeType,
       fileType: doc.fileType,
-      protected: doc.protected,
+      protected: true,
     };
   }
   return null;

@@ -61,19 +61,21 @@ export interface SkillCategory {
 }
 
 export type ProjectCategory =
-  | "Full Stack"
-  | "AI / ML"
-  | "IoT & Embedded"
+  | "AI & Machine Learning"
+  | "Full Stack Development"
+  | "Web Development"
+  | "IoT & Embedded Systems"
   | "Robotics"
-  | "Cybersecurity & Civic"
-  | "Mobile";
+  | "Hackathons & Innovation"
+  | "Python & Programming";
 
 export interface ProjectItem {
   slug: string;
   title: string;
+  repoName?: string;
   shortDescription: string;
   category: ProjectCategory;
-  status: "Completed" | "Prototype" | "In Progress" | "Placeholder";
+  status: "Completed" | "Prototype" | "In Progress" | "Hardware Build";
   featured: boolean;
   year: string;
   role: string;
@@ -90,6 +92,9 @@ export interface ProjectItem {
   problemStatement: string;
   proposedSolution: string;
   features: string[];
+  contribution?: string;
+  challenges?: string[];
+  learningOutcomes?: string[];
   architecture: {
     summary: string;
     layers: {
@@ -100,13 +105,27 @@ export interface ProjectItem {
   readme: string;
 }
 
+export interface CompactProjectItem {
+  id: string;
+  repoName: string;
+  title: string;
+  description: string;
+  category: ProjectCategory;
+  tier: "other" | "experimental";
+  statusLabel: "Completed" | "Client Demo" | "Prototype" | "In Progress" | "Research / Experimental";
+  technologies: string[];
+  githubUrl: string;
+  liveUrl?: string;
+}
+
 export type CertificateCategory =
   | "hackathons"
   | "internships"
   | "workshops"
   | "courses"
   | "technical-events"
-  | "achievements";
+  | "achievements"
+  | "academic-achievements";
 
 export interface CertificateItem {
   id: string;
@@ -133,9 +152,7 @@ export interface CertificateItem {
   verificationUrl?: string;
   fileType: "pdf" | "image";
   mimeType: string;
-  storagePath: string;
-  protected: boolean;
-  passwordHint?: string;
+  publicUrl: string;
 }
 
 export type DocumentCategory =

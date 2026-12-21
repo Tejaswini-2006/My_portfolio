@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
+import { compactProjects } from "@/data/github-catalog";
 import { SectionHeading } from "@/components/ui/reveal";
 import { ProjectsBrowser } from "@/components/projects/projects-browser";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore full-stack web apps, AI/ML concepts, IoT prototypes, and robotics builds by Tejaswini Rakhunde.",
+    "All 37 GitHub repositories plus hardware/IoT builds by Tejaswini Rakhunde — featuring 12 flagship projects with architecture, screenshots, and verified links.",
 };
 
 export default function ProjectsPage() {
@@ -15,9 +16,9 @@ export default function ProjectsPage() {
       <SectionHeading
         eyebrow="Engineering Portfolio"
         title="Projects"
-        description="Search and filter projects across Full Stack, AI/ML, IoT & Embedded, Robotics, Civic Tech, and Mobile. Placeholder links are explicitly labeled until repositories are published."
+        description="Complete index of my 37 verified GitHub repositories (12 featured in depth, 20 compact, 5 experimental/prototypes) plus 5 hands-on IoT & robotics builds."
       />
-      <ProjectsBrowser projects={projects} />
+      <ProjectsBrowser projects={projects} compactProjects={compactProjects} />
     </div>
   );
 }

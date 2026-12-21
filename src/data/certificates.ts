@@ -11,12 +11,13 @@ export const certificateCategories: {
   { id: "workshops", label: "Workshops & Training", folder: "certificates/workshops/" },
   { id: "courses", label: "Courses", folder: "certificates/courses/" },
   { id: "technical-events", label: "Technical Events", folder: "certificates/technical-events/" },
-  { id: "achievements", label: "Achievements & LOR", folder: "certificates/achievements/" },
+  { id: "achievements", label: "Achievements & Recognition", folder: "certificates/achievements/" },
+  { id: "academic-achievements", label: "Academic Achievements", folder: "certificates/academic-achievements/" },
 ];
 
 /**
  * Real certificates curated directly from the local `certificate/` directory.
- * Original files live securely in `private-vault/` (never in `public/`).
+ * Publicly accessible files live under `public/documents/certificates/` (no password required).
  * Only verified fields seen on documents/resume are populated; unverified dates
  * or credential IDs are clearly marked for review.
  */
@@ -36,9 +37,7 @@ export const certificates: CertificateItem[] = [
       "Certificate of Participation for competing in Cyberthon 2026 organized by GDGoC NMIET, Pune.",
     fileType: "image",
     mimeType: "image/png",
-    storagePath: "certificates/hackathons/cyberthon/cyberthon-2026.png",
-    protected: true,
-    passwordHint: "Ask Tejaswini for vault access",
+    publicUrl: "/documents/certificates/hackathons/cyberthon/cyberthon-2026.png",
   },
   {
     id: "sih-2026",
@@ -55,8 +54,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "SIH2026-0080",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/sih-2026.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/sih-2026.pdf",
   },
   {
     id: "sbi-gff-2026",
@@ -72,8 +70,7 @@ export const certificates: CertificateItem[] = [
       "Certificate of Appreciation for being shortlisted to the Idea Submission phase of the SBI Hackathon at Global Fintech Fest 2026.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/sbi-gff-2026.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/sbi-gff-2026.pdf",
   },
   {
     id: "promptwars-abc-nmiet",
@@ -89,8 +86,7 @@ export const certificates: CertificateItem[] = [
       "Certificate of Appreciation for project submission to the PromptWars × ABC NMIET campus challenge.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/promptwars-abc-nmiet.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/promptwars-abc-nmiet.pdf",
   },
   {
     id: "promptwars-vyom-nmiet",
@@ -106,8 +102,7 @@ export const certificates: CertificateItem[] = [
       "Built a working AI prototype during the one-day PromptWars × VYOM NMIET hackathon.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/promptwars-vyom-nmiet.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/promptwars-vyom-nmiet.pdf",
   },
   {
     id: "nexbuildon-2026",
@@ -124,8 +119,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "NEX26-PART-0803",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/nexbuildon-2026.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/nexbuildon-2026.pdf",
   },
   {
     id: "backforge-2026",
@@ -141,8 +135,7 @@ export const certificates: CertificateItem[] = [
       "Participated as Team CodeForge in the BackForge 2026 hackathon event at NMIET, Pune.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/hackathons/other-hackathons/backforge-2026.jpeg",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/backforge-2026.jpeg",
   },
   {
     id: "adobe-india-hackathon",
@@ -158,8 +151,7 @@ export const certificates: CertificateItem[] = [
       "Participated in Round 1 (Online MCQ Assessment + Coding) as Team Falconience from PCET's NMIET.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/adobe-india-hackathon.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/adobe-india-hackathon.pdf",
   },
   {
     id: "vortexa-2.0",
@@ -175,8 +167,7 @@ export const certificates: CertificateItem[] = [
       "Participated in the 12-hour Vortexa 2.0 hackathon organized by the Department of AI & DS, DIT Pimpri, Pune.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/vortexa-2.0.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/vortexa-2.0.pdf",
   },
   {
     id: "indradhanu-pccoe",
@@ -192,8 +183,7 @@ export const certificates: CertificateItem[] = [
       "Participated in the Indradhanu International Grand Challenge 2025–26 themed AI for Climate Change.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/indradhanu-pccoe.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/indradhanu-pccoe.pdf",
   },
   {
     id: "build-a-thon-2025",
@@ -209,8 +199,7 @@ export const certificates: CertificateItem[] = [
       "Participated in Build-A-Thon 2025 focused on agentic AI and collaborative problem-solving.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/hackathons/other-hackathons/build-a-thon-2025.jpg",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/build-a-thon-2025.jpg",
   },
   {
     id: "far-away-hackathon-japan",
@@ -226,8 +215,7 @@ export const certificates: CertificateItem[] = [
       "Certificate imported from Unstop folder. Review issuer & exact date in src/data/certificates.ts.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/far-away-hackathon-japan.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/far-away-hackathon-japan.pdf",
   },
   {
     id: "au-tech-quest",
@@ -243,8 +231,7 @@ export const certificates: CertificateItem[] = [
       "Certificate imported from Unstop folder. Review issuer & exact date in src/data/certificates.ts.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/hackathons/other-hackathons/au-tech-quest.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/au-tech-quest.pdf",
   },
   {
     id: "innohack",
@@ -260,8 +247,7 @@ export const certificates: CertificateItem[] = [
       "Hackathon certificate stored in private vault. Update exact organizer and date after verification.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/hackathons/other-hackathons/innohack.jpg",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/innohack.jpg",
   },
   {
     id: "ideathon",
@@ -277,8 +263,7 @@ export const certificates: CertificateItem[] = [
       "Ideathon participation certificate stored in private vault.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/hackathons/other-hackathons/ideathon.jpg",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/ideathon.jpg",
   },
   {
     id: "searchthon",
@@ -294,8 +279,7 @@ export const certificates: CertificateItem[] = [
       "Searchthon event certificate stored in private vault.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/hackathons/other-hackathons/searchthon.jpg",
-    protected: true,
+    publicUrl: "/documents/certificates/hackathons/other-hackathons/searchthon.jpg",
   },
 
   // INTERNSHIPS & OFFERS
@@ -313,8 +297,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "24AA0215171067",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/internships/agratas-robotics-internship.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/internships/agratas-robotics-internship.pdf",
   },
   {
     id: "eduskills-java-fullstack-offer",
@@ -330,8 +313,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "C15Y202602M021316384",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/internships/eduskills-java-fullstack-offer.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/internships/eduskills-java-fullstack-offer.pdf",
   },
   {
     id: "3skill-webdev-offer",
@@ -346,8 +328,7 @@ export const certificates: CertificateItem[] = [
       "Offer letter for a two-month unpaid Web Development Internship starting January 2026.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/internships/3skill-webdev-offer.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/internships/3skill-webdev-offer.pdf",
   },
   {
     id: "webstack-academy-offer",
@@ -363,8 +344,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "WMSI25_004",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/internships/webstack-academy-offer.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/internships/webstack-academy-offer.pdf",
   },
   {
     id: "gfg-campus-mantri-offer",
@@ -379,8 +359,7 @@ export const certificates: CertificateItem[] = [
       "Official appointment/offer letter for the GeeksforGeeks Campus Mantri campus leadership role.",
     fileType: "image",
     mimeType: "image/png",
-    storagePath: "certificates/internships/gfg-campus-mantri-offer.png",
-    protected: true,
+    publicUrl: "/documents/certificates/internships/gfg-campus-mantri-offer.png",
   },
 
   // WORKSHOPS & TRAINING
@@ -398,8 +377,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "24AA0215171184",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/workshops/agratas-robotics-training.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/workshops/agratas-robotics-training.pdf",
   },
   {
     id: "build-a-thon-workshop",
@@ -414,8 +392,7 @@ export const certificates: CertificateItem[] = [
       "Workshop participation certificate accompanying Build-A-Thon 2025.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/workshops/build-a-thon-workshop.jpg",
-    protected: true,
+    publicUrl: "/documents/certificates/workshops/build-a-thon-workshop.jpg",
   },
   {
     id: "bootcamp-certificate",
@@ -430,8 +407,7 @@ export const certificates: CertificateItem[] = [
       "Bootcamp completion certificate stored in private vault. Update exact organizer & title in src/data/certificates.ts.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/workshops/bootcamp-certificate.jpg",
-    protected: true,
+    publicUrl: "/documents/certificates/workshops/bootcamp-certificate.jpg",
   },
 
   // COURSES
@@ -449,8 +425,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "279243-33150500-1016",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/tcs-ion-ai-foundation.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/tcs-ion-ai-foundation.pdf",
   },
   {
     id: "deloitte-tech-simulation",
@@ -466,8 +441,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "XD9NtrtGykcrdw4Mt",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/deloitte-tech-simulation.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/deloitte-tech-simulation.pdf",
   },
   {
     id: "nptel-evs",
@@ -483,8 +457,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "NPTEL26HS120S1451802864",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/nptel-evs.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/nptel-evs.pdf",
   },
   {
     id: "nptel-dsa",
@@ -500,8 +473,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "NPTEL25CS81S366903769",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/nptel-dsa.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/nptel-dsa.pdf",
   },
   {
     id: "arduino-raspberry-pi-mastery",
@@ -517,8 +489,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "LTE/EI/1000",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/arduino-raspberry-pi-mastery.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/arduino-raspberry-pi-mastery.pdf",
   },
   {
     id: "zensar-digital-101",
@@ -533,8 +504,7 @@ export const certificates: CertificateItem[] = [
       "Successfully completed Digital 101 Journey training under Foundational Skilling for Youth.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/zensar-digital-101.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/zensar-digital-101.pdf",
   },
   {
     id: "adobe-social-media",
@@ -551,8 +521,7 @@ export const certificates: CertificateItem[] = [
     verificationUrl: "https://coursera.org/verify/CTGG6XHY81H1",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/adobe-social-media.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/adobe-social-media.pdf",
   },
   {
     id: "udemy-chatgpt",
@@ -567,8 +536,7 @@ export const certificates: CertificateItem[] = [
       "Course completion certificate from Udemy. Update exact course title & completion date in src/data/certificates.ts.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/udemy-chatgpt.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/udemy-chatgpt.pdf",
   },
   {
     id: "fullstack-web-bootcamp",
@@ -583,8 +551,7 @@ export const certificates: CertificateItem[] = [
       "Full-stack web development bootcamp covering HTML, CSS, JavaScript, PHP, and WordPress.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/courses/fullstack-web-bootcamp.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/courses/fullstack-web-bootcamp.pdf",
   },
 
   // TECHNICAL EVENTS
@@ -601,8 +568,7 @@ export const certificates: CertificateItem[] = [
       "Active participation in competitive C programming auction challenge at NMIET, Pune.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/technical-events/c-code-auction-arena.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/technical-events/c-code-auction-arena.pdf",
   },
   {
     id: "iste-student-member",
@@ -618,8 +584,7 @@ export const certificates: CertificateItem[] = [
     credentialId: "MH301 / SM No: 744",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/technical-events/iste-student-member.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/technical-events/iste-student-member.pdf",
   },
   {
     id: "vit-codeapex",
@@ -634,8 +599,7 @@ export const certificates: CertificateItem[] = [
       "Participation certificate for CodeApex technical competition.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/technical-events/vit-codeapex.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/technical-events/vit-codeapex.pdf",
   },
   {
     id: "hackathon-volunteer",
@@ -650,8 +614,7 @@ export const certificates: CertificateItem[] = [
       "Recognition for volunteering support during a campus hackathon.",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/technical-events/hackathon-volunteer.jpeg",
-    protected: true,
+    publicUrl: "/documents/certificates/technical-events/hackathon-volunteer.jpeg",
   },
 
   // ACHIEVEMENTS & LOR
@@ -668,8 +631,7 @@ export const certificates: CertificateItem[] = [
       "Formal Letter of Recommendation signed by Chinmoy Lenka (AVP – Growth, GeeksforGeeks) recognizing leadership and campus community impact.",
     fileType: "image",
     mimeType: "image/png",
-    storagePath: "certificates/achievements/gfg-lor.png",
-    protected: true,
+    publicUrl: "/documents/certificates/achievements/gfg-lor.png",
   },
   {
     id: "green-club-news-feature",
@@ -684,8 +646,7 @@ export const certificates: CertificateItem[] = [
       "Newspaper feature covering NMIET Green Club's environmental awareness and Nirmalya collection drive (Pimpri Chinchwad Edition, Page 16).",
     fileType: "image",
     mimeType: "image/jpeg",
-    storagePath: "certificates/achievements/green-club-news-feature.jpeg",
-    protected: true,
+    publicUrl: "/documents/certificates/achievements/green-club-news-feature.jpeg",
   },
   {
     id: "social-work",
@@ -700,8 +661,39 @@ export const certificates: CertificateItem[] = [
       "Certificate acknowledging participation in social service / community work.",
     fileType: "pdf",
     mimeType: "application/pdf",
-    storagePath: "certificates/achievements/social-work.pdf",
-    protected: true,
+    publicUrl: "/documents/certificates/achievements/social-work.pdf",
+  },
+
+  // ACADEMIC ACHIEVEMENTS (Press features — marksheets remain private in /documents)
+  {
+    id: "ssc-news-feature",
+    title: "SSC (Class X) Achievement — News Feature",
+    organization: "Local Press Coverage (Sushganga Public School, Wani)",
+    eventName: "Class X Academic Recognition",
+    date: "2022",
+    year: 2022,
+    category: "academic-achievements",
+    achievementType: "Media Feature",
+    shortDescription:
+      "Newspaper cutout highlighting Class X (SSC) academic achievement. Official marksheets stay private inside the password-protected Documents page.",
+    fileType: "image",
+    mimeType: "image/jpeg",
+    publicUrl: "/documents/certificates/academic-achievements/ssc-news-feature.jpeg",
+  },
+  {
+    id: "hsc-news-feature",
+    title: "HSC (Class XII) Achievement — News Feature",
+    organization: "Local Press Coverage (Alphores Swarnleela International School, Wani)",
+    eventName: "Class XII Academic Recognition",
+    date: "2024",
+    year: 2024,
+    category: "academic-achievements",
+    achievementType: "Media Feature",
+    shortDescription:
+      "Newspaper cutout highlighting Class XII (HSC) academic achievement. Official marksheets stay private inside the password-protected Documents page.",
+    fileType: "image",
+    mimeType: "image/jpeg",
+    publicUrl: "/documents/certificates/academic-achievements/hsc-news-feature.jpeg",
   },
 ];
 

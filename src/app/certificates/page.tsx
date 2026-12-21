@@ -5,18 +5,18 @@ import { SectionHeading } from "@/components/ui/reveal";
 import { CertificatesVault } from "@/components/certificates/certificates-vault";
 
 export const metadata: Metadata = {
-  title: "Certificates Vault",
+  title: "Certificates & Recognition",
   description:
-    "Password-protected digital certificate archive organized by hackathons, internships, workshops, courses, technical events, and achievements.",
+    "Publicly viewable archive of hackathon, internship, workshop, course, technical event, and academic achievement certificates.",
 };
 
 export default function CertificatesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="Digital Certificate Vault"
+        eyebrow="Verified Credentials"
         title="Certificates & Achievements"
-        description="Organized into category folders with instant metadata preview on hover and secure server-side password protection for viewing original PDFs and images."
+        description="Browse certificates organized by category with instant hover previews. Click any certificate to preview and download directly — no password required."
       />
       <Suspense
         fallback={

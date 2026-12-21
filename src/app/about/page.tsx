@@ -56,7 +56,18 @@ export default function AboutPage() {
                   {profile.education.yearLabel} · {profile.education.expectedGraduation}
                 </p>
               </div>
-              <div className="mt-5 flex gap-2">
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    buttonVariants({ variant: "secondary", size: "sm" }),
+                    "w-full"
+                  )}
+                >
+                  View Resume
+                </a>
                 <a
                   href={profile.resumeUrl}
                   download="Tejaswini_Rakhunde_ATS_Resume.pdf"
@@ -71,7 +82,7 @@ export default function AboutPage() {
                   href="/contact"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
-                    "w-full"
+                    "col-span-2 w-full"
                   )}
                 >
                   Contact

@@ -7,14 +7,10 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
 - **Home / Hero**: Animated editorial hero with profile placeholder, Download Resume button, View Projects, Contact, social links, verified highlights strip, featured projects, skills snapshot, and vault preview.
 - **About Me**: Education timeline (SPPU / NMIET TEIT, HSC, SSC), technical interests, development journey, goals, and campus leadership.
 - **Technical Skills**: Categorized skills (Programming, Frontend, Backend & Data, Hardware & IoT, Tools) managed centrally.
-- **Projects Catalog & Detail Pages**: Searchable/filterable project grid (by category and technology) with dedicated `/projects/[slug]` pages containing overview, problem statement, proposed solution, features, tech stack, layered system architecture, README content, GitHub/live link placeholders, and screenshot gallery with lightbox.
-- **Presentations (`/presentations`)**: Dedicated catalog of hackathon pitch decks, project presentations, technical specifications, and academic seminar slides curated from `ppt/` — featuring category filters, search, inline PDF preview modal, and direct PDF/PPTX downloads.
-- **Protected Digital Certificate Vault (`/certificates`)**:
-  - Folder-style category tabs (`Hackathons`, `Internships`, `Workshops & Training`, `Courses`, `Technical Events`, `Achievements & LOR`).
-  - Search, year filter, and Grid/List toggle.
-  - Hover metadata tooltip (desktop) and tap info button (mobile).
-  - **Server-side password protection** — original files live in `private-vault/` (never in `public/`), verified server-side against a single `VAULT_PASSWORD` environment variable using constant-time comparison, issuing short-lived `HttpOnly` HMAC-signed session cookies (or **Supabase Storage signed URLs** in production).
-- **Documents Folder (`/documents`)**: Organized tabs (`Resume`, `Academic`, `Project-Reports`, `Research-Papers`, `Presentations`, `Other`). Resume is publicly downloadable; academic records require server-side unlock.
+- **Projects Showcase (`/projects` & `/projects/[slug]`)**: Indexes all **37 verified GitHub repositories** (12 Featured in depth with real screenshots, architecture layers, contribution, challenges & learning outcomes; 20 Compact; 5 Experimental/Prototypes) plus 5 hands-on IoT & robotics builds. Searchable and filterable by category and technology.
+- **Presentations (`/presentations`)**: Dedicated catalog of hackathon pitch decks, project presentations, technical specifications, and academic seminar slides — featuring category filters, search, inline PDF preview modal, and direct PDF/PPTX downloads.
+- **Public Certificates (`/certificates`)**: **42 publicly accessible certificates & recognition records** organized into 7 folders (`Hackathons`, `Internships`, `Workshops & Training`, `Courses`, `Technical Events`, `Achievements & Recognition`, `Academic Achievements`). Zero password required — instant hover previews, inline PDF/image viewer, and direct downloads.
+- **Protected Personal Documents (`/documents`)**: Organized tabs (`Resume`, `Academic`, `Project-Reports`, `Research-Papers`, `Presentations`, `Other`). Resume is publicly viewable/downloadable; confidential academic marksheets remain strictly outside `public/` inside `private-vault/documents/` and require server-side `VAULT_PASSWORD` verification (`HttpOnly`, `SameSite=Strict`, `Secure` on HTTPS, rate-limited).
 - **Achievements Timeline (`/achievements`)**: Vertical chronological timeline with category filters and deep links into protected certificates.
 - **Contact Form (`/contact`)**: Client + server Zod validation, honeypot spam protection, rate limiting, and optional **Resend** email delivery.
 - **SEO & UX**: Dark/Light toggle, custom 404 page, loading skeletons, OpenGraph metadata, `sitemap.xml`, `robots.txt`.
@@ -22,9 +18,10 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
 ## Privacy & Security Notice
 
 > **Important:**
-> - Your original local folders `my document/`, `certificate/`, `Mypic/`, and `ppt/` are **gitignored** and excluded from version control so sensitive personal/government IDs and raw uncurated files are never pushed accidentally.
+> - Your original local folders `my document/`, `certificate/`, `Mypic/`, `ppt/`, and `GitHub-Projects/` are **gitignored** and excluded from version control so sensitive personal/government IDs and raw uncurated files are never pushed accidentally.
+> - **Certificates are public** under `public/documents/certificates/` (no password required).
+> - **Personal academic documents remain strictly protected** inside `private-vault/documents/` (outside `public/` and gitignored) — accessed only via `/api/vault/unlock` and `/api/vault/file/[id]`.
 > - Curated profile photos live in `public/images/profile/` and curated presentations live in `public/documents/presentations/`.
-> - Protected certificates and academic records are copied into `private-vault/` (outside `public/`), also gitignored.
 > - Never hardcode `VAULT_PASSWORD` in source code. Always configure it in `.env.local` (local) or Vercel Environment Variables (production).
 > - Please review the email address on your resume (`tejawinirakhunde06@gmail.com` vs `tejaswinirakhunde06@gmail.com`) in `src/data/profile.ts` before publishing.
 
@@ -97,6 +94,7 @@ src/
     achievements.ts
     certificates.ts
     documents.ts
+    github-catalog.ts
     presentations.ts
     profile.ts
     projects.ts

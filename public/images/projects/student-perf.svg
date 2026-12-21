@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Student Performance">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="78%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="18%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="p" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#p)"/>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <g><rect x="536" y="112" width="198" height="172" rx="16" fill="rgba(6,182,212,0.12)" stroke="#22d3ee" stroke-width="2"/>
+            <polyline points="558,248 594,206 632,222 670,162 710,144" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="594" cy="206" r="5" fill="#818cf8"/>
+            <circle cx="670" cy="162" r="5" fill="#2dd4bf"/>
+            <circle cx="710" cy="144" r="6" fill="#22d3ee"/></g>
+  <rect x="48" y="132" width="186" height="30" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="64" y="152" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11.5" font-weight="600" fill="#06b6d4" letter-spacing="0.08em">ML / STREAMLIT</text>
+  <text x="48" y="218" font-family="system-ui,-apple-system,sans-serif" font-size="38" font-weight="700" fill="#f8fafc" letter-spacing="-1">Student Performance</text>
+  <text x="48" y="256" font-family="system-ui,-apple-system,sans-serif" font-size="17.5" fill="#cbd5e1">Random Forest grade prediction dashboard</text>
+  <rect x="48" y="346" width="180" height="2" fill="rgba(255,255,255,0.14)"/>
+  <text x="48" y="382" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" fill="rgba(148,163,184,0.85)">TEJASWINI RAKHUNDE · GITHUB</text>
+</svg>

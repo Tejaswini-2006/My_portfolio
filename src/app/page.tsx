@@ -208,29 +208,29 @@ export default function HomePage() {
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <p className="mt-6 font-mono text-xs uppercase tracking-[0.18em] text-teal-300">
-                  Protected Digital Vault
+                  Credentials &amp; Private Documents
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold">
-                  {certificates.length} Organized Certificates & Records
+                  {certificates.length} Public Certificates &amp; Protected Records
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  Browse certificates by category, hover for event metadata, and
-                  unlock original PDFs/images securely via server-side password
-                  verification and signed access tokens.
+                  All certificates open directly with hover previews and zero
+                  password. Confidential academic marksheets stay protected
+                  separately inside the server-verified Documents vault.
                 </p>
 
                 <ul className="mt-6 space-y-2.5 text-xs text-slate-300">
                   <li className="flex items-center gap-2">
-                    <FolderLock className="h-4 w-4 text-teal-300" />
-                    <span>Originals stored outside public/ directory</span>
+                    <ShieldCheck className="h-4 w-4 text-teal-300" />
+                    <span>Certificates: instant public preview &amp; download</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 text-teal-300" />
-                    <span>Server-side password verification</span>
+                    <FolderLock className="h-4 w-4 text-teal-300" />
+                    <span>Personal documents: server-side password required</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <FileText className="h-4 w-4 text-teal-300" />
-                    <span>Supabase Storage private bucket ready</span>
+                    <span>Supabase Storage private bucket ready for Vercel</span>
                   </li>
                 </ul>
 

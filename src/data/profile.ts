@@ -120,9 +120,9 @@ export const profile: ProfileData = {
       detail: "Score 96.93 (Pune)",
     },
     {
-      label: "Hackathons & Events",
-      value: "15+",
-      detail: "Verified entries in private vault",
+      label: "GitHub Repositories",
+      value: "37",
+      detail: "12 featured · 20 compact · 5 proto",
     },
     {
       label: "Core Domains",

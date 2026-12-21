@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({
             variant={
               project.status === "Completed"
                 ? "sky"
-                : project.status === "Placeholder"
+                : project.status === "Prototype" || project.status === "In Progress"
                   ? "amber"
                   : "default"
             }
@@ -250,7 +250,57 @@ export default async function ProjectDetailPage({
           </div>
         </section>
 
-        {/* 7. README Content */}
+        {/* 7. Contribution, Challenges & Learning Outcomes */}
+        {project.contribution ||
+        (project.challenges && project.challenges.length > 0) ||
+        (project.learningOutcomes && project.learningOutcomes.length > 0) ? (
+          <div className="grid gap-6 md:grid-cols-3">
+            {project.contribution ? (
+              <section className="rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#0f1623]">
+                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                  My Contribution
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {project.contribution}
+                </p>
+              </section>
+            ) : null}
+
+            {project.challenges && project.challenges.length > 0 ? (
+              <section className="rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#0f1623]">
+                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                  Challenges Faced
+                </h2>
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {project.challenges.map((c) => (
+                    <li key={c} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {project.learningOutcomes && project.learningOutcomes.length > 0 ? (
+              <section className="rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#0f1623]">
+                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                  Learning Outcomes
+                </h2>
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {project.learningOutcomes.map((l) => (
+                    <li key={l} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
+                      <span>{l}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+        ) : null}
+
+        {/* 8. README Content */}
         <section className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#0f1623]">
           <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-slate-900 dark:text-white">
             <FileCode2 className="h-5 w-5 text-teal-600 dark:text-teal-400" />

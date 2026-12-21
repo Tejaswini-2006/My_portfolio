@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Award, Lock } from "lucide-react";
+import { ArrowRight, Award } from "lucide-react";
 import type { AchievementItem } from "@/types/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -90,8 +90,8 @@ export function AchievementsTimeline({ items }: { items: AchievementItem[] }) {
                     href={`/certificates?open=${encodeURIComponent(item.certificateId)}`}
                     className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
                   >
-                    <Lock className="h-3.5 w-3.5" />
-                    <span>View protected certificate</span>
+                    <Award className="h-3.5 w-3.5" />
+                    <span>View certificate</span>
                     <ArrowRight className="h-3 w-3" />
                   </Link>
                 ) : null}

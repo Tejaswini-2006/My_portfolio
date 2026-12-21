@@ -11,9 +11,11 @@ import {
   Image as ImageIcon,
   Lock,
   Search,
+  ShieldAlert,
+  ShieldCheck,
   Unlock,
 } from "lucide-react";
-import type { DocumentItem } from "@/types/portfolio";
+import type { DocumentItem, VaultMode } from "@/types/portfolio";
 import { documentCategories } from "@/data/documents";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -43,16 +45,18 @@ export function DocumentsVault({ items }: { items: DocumentItem[] }) {
   const [query, setQuery] = React.useState("");
   const [selected, setSelected] = React.useState<DocumentItem | null>(null);
   const [unlockedIds, setUnlockedIds] = React.useState<Set<string>>(new Set());
+  const [vaultMode, setVaultMode] = React.useState<VaultMode | null>(null);
 
   React.useEffect(() => {
     fetch("/api/vault/status")
       .then((res) => res.json())
       .then((data) => {
+        setVaultMode(data.mode as VaultMode);
         if (Array.isArray(data.unlockedIds)) {
           setUnlockedIds(new Set(data.unlockedIds));
         }
       })
-      .catch(() => {});
+      .catch(() => setVaultMode("unconfigured"));
   }, []);
 
   const filtered = React.useMemo(() => {
@@ -70,6 +74,53 @@ export function DocumentsVault({ items }: { items: DocumentItem[] }) {
 
   return (
     <div className="mt-10 space-y-6">
+      {/* Personal Documents Protection Banner */}
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-xs",
+          vaultMode === "unconfigured"
+            ? "border-amber-200 bg-amber-50/80 text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-200"
+            : "border-teal-200/80 bg-teal-50/70 text-teal-900 dark:border-teal-400/25 dark:bg-teal-400/10 dark:text-teal-200"
+        )}
+      >
+        <div className="flex items-start gap-2.5">
+          {vaultMode === "unconfigured" ? (
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+          ) : (
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+          )}
+          <div>
+            <p className="font-semibold">
+              {vaultMode === "supabase"
+                ? "Personal Documents Protected via Private Supabase Storage"
+                : vaultMode === "local"
+                  ? "Personal Documents Protected via Server-Side Password Verification"
+                  : vaultMode === "unconfigured"
+                    ? "Personal Documents Password Not Configured Yet"
+                    : "Checking document vault status..."}
+            </p>
+            <p className="mt-0.5 opacity-85">
+              {vaultMode === "unconfigured"
+                ? "Set VAULT_PASSWORD in .env.local (or Vercel Environment Variables). Certificates remain publicly viewable without a password."
+                : "Resume is public; marksheets and confidential records stay outside public/ and require password verification."}
+            </p>
+          </div>
+        </div>
+        {unlockedIds.size > 0 ? (
+          <button
+            type="button"
+            onClick={async () => {
+              await fetch("/api/vault/lock", { method: "POST" });
+              setUnlockedIds(new Set());
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-current/25 px-3 py-1.5 font-medium hover:bg-black/5 dark:hover:bg-white/10"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            <span>Lock Session ({unlockedIds.size})</span>
+          </button>
+        ) : null}
+      </div>
+
       {/* Folder Tabs */}
       <div className="flex flex-wrap gap-2">
         {documentCategories.map((cat) => {
