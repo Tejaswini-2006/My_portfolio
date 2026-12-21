@@ -28,6 +28,20 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
 > - Never hardcode `VAULT_PASSWORD` in source code. Always configure it in `.env.local` (local) or Vercel Environment Variables (production).
 > - Please review the email address on your resume (`tejawinirakhunde06@gmail.com` vs `tejaswinirakhunde06@gmail.com`) in `src/data/profile.ts` before publishing.
 
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+    Browser["Visitor Browser\n(Next.js 15 App Router, React 19,\nTailwind v4, Framer Motion)"] --> Pages["Public Pages\n(/, /about, /skills, /projects,\n/presentations, /achievements, /contact)"]
+    Browser --> VaultUI["Protected Vault UI\n(/certificates, /documents)"]
+    Pages --> ContactAPI["POST /api/contact\n(Zod + Honeypot + Throttle)"]
+    ContactAPI --> Resend["Resend Email API\n(optional RESEND_API_KEY)"]
+    VaultUI --> VaultAPI["/api/vault/*\n(status, unlock, lock, file/[id])"]
+    VaultAPI --> Lib["src/lib/vault.ts\n(timingSafeEqual, HMAC HttpOnly Cookie,\nPath Traversal Guard)"]
+    Lib --> Local["private-vault/ (Local Dev,\ngitignored)"]
+    Lib --> Supa["Supabase Private Bucket\n(120s Signed URLs, Production)"]
+```
+
 ## Tech Stack
 
 - **Framework**: Next.js 15 (App Router)
@@ -192,6 +206,18 @@ Because Vercel serverless functions do not include gitignored local `private-vau
    - `SUPABASE_VAULT_BUCKET=portfolio-vault`
    - `RESEND_API_KEY` & `CONTACT_TO_EMAIL` *(optional, for live email delivery from Contact form)*
 4. Deploy!
+
+## Scalability, Feasibility & Future Scope
+
+- **Feasibility:** Production-ready architecture — security headers, `no-store`/`noindex` vault headers, constant-time password verification, path-traversal protection, and honeypot/Zod contact validation are all implemented.
+- **Scalability:** Static/ISR Next.js pages scale cleanly on Vercel's CDN. Note that in-memory rate limiting (`attemptsMap` in `src/lib/vault.ts` and `contactLimits` in `src/app/api/contact/route.ts`) resets per serverless instance; for stricter production throttling under concurrent load, back it with Redis/Upstash KV.
+- **Future Scope:** Distributed rate limiting (Upstash/Redis), automated unit tests for `src/lib/vault.ts` (token tamper/expiry, path traversal), and Playwright smoke tests for vault unlock/contact flows.
+
+## Contributing
+
+1. Fork the repository and create a branch (`git checkout -b feature/your-feature`).
+2. Never commit `.env.local`, `private-vault/` documents, or personal IDs.
+3. Run `npm run typecheck`, `npm run lint`, and `npm run build` before opening a PR.
 
 ## License
 
