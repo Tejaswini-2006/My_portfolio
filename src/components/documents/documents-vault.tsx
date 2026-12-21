@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   Download,
   Eye,
   FileText,
@@ -163,9 +165,21 @@ export function DocumentsVault({ items }: { items: DocumentItem[] }) {
                   </span>
 
                   {doc.isPlaceholder ? (
-                    <span className="text-xs italic text-slate-400">
-                      Ready for upload
-                    </span>
+                    doc.id === "presentations-placeholder" ? (
+                      <Link
+                        href="/presentations"
+                        className={cn(
+                          buttonVariants({ variant: "primary", size: "sm" })
+                        )}
+                      >
+                        <span>Open Presentations</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ) : (
+                      <span className="text-xs italic text-slate-400">
+                        Ready for upload
+                      </span>
+                    )
                   ) : (
                     <div className="flex items-center gap-2">
                       <Button

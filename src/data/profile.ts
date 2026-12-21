@@ -89,7 +89,25 @@ export const profile: ProfileData = {
   githubUrl: "https://github.com/Tejaswini-2006",
   linkedinUrl: "https://www.linkedin.com/in/tejaswini-rakhunde-587a8933b",
   resumeUrl: "/documents/resume/Tejaswini_Rakhunde_ATS_Resume.pdf",
-  avatarUrl: "/images/profile/avatar-placeholder.svg",
+  avatarUrl: "/images/profile/hero-portrait.jpeg",
+  aboutPhotoUrl: "/images/profile/professional-portrait.jpeg",
+  photoGallery: [
+    {
+      src: "/images/profile/hero-portrait.jpeg",
+      alt: "Tejaswini Rakhunde portrait in warm architectural daylight",
+      caption: "Campus Portrait",
+    },
+    {
+      src: "/images/profile/professional-portrait.jpeg",
+      alt: "Tejaswini Rakhunde in formal black blazer",
+      caption: "Professional Profile",
+    },
+    {
+      src: "/images/profile/casual-portrait.jpeg",
+      alt: "Tejaswini Rakhunde portrait in smart-casual attire",
+      caption: "Snapshot · Maharashtra, India",
+    },
+  ],
   highlights: [
     {
       label: "Education",

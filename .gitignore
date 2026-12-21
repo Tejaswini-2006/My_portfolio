@@ -28,5 +28,7 @@ next-env.d.ts
 # PRIVATE PERSONAL & PROTECTED DOCUMENTS (CRITICAL: DO NOT COMMIT!)
 my document/
 certificate/
+Mypic/
+ppt/
 private-vault/*
 !private-vault/README.md

@@ -149,13 +149,14 @@ export function HeroSection() {
         >
           <div className="relative mx-auto max-w-sm">
             <div className="glass-panel rounded-3xl p-3 shadow-xl shadow-slate-900/5 dark:shadow-black/40">
-              <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-900 dark:border-slate-700/60">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-900 dark:border-slate-700/60">
                 <Image
                   src={profile.avatarUrl}
-                  alt={`${profile.name} portrait placeholder`}
+                  alt={`${profile.name} portrait`}
                   fill
                   priority
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 384px, 360px"
+                  className="object-cover object-[50%_18%]"
                 />
               </div>
               <div className="mt-3 flex items-center justify-between px-2 pb-1">

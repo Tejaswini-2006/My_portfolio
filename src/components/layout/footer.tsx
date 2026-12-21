@@ -53,6 +53,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/presentations" className="hover:text-teal-700 dark:hover:text-teal-400">
+                  Presentations
+                </Link>
+              </li>
+              <li>
                 <Link href="/achievements" className="hover:text-teal-700 dark:hover:text-teal-400">
                   Achievements
                 </Link>

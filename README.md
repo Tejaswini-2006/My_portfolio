@@ -8,6 +8,7 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
 - **About Me**: Education timeline (SPPU / NMIET TEIT, HSC, SSC), technical interests, development journey, goals, and campus leadership.
 - **Technical Skills**: Categorized skills (Programming, Frontend, Backend & Data, Hardware & IoT, Tools) managed centrally.
 - **Projects Catalog & Detail Pages**: Searchable/filterable project grid (by category and technology) with dedicated `/projects/[slug]` pages containing overview, problem statement, proposed solution, features, tech stack, layered system architecture, README content, GitHub/live link placeholders, and screenshot gallery with lightbox.
+- **Presentations (`/presentations`)**: Dedicated catalog of hackathon pitch decks, project presentations, technical specifications, and academic seminar slides curated from `ppt/` — featuring category filters, search, inline PDF preview modal, and direct PDF/PPTX downloads.
 - **Protected Digital Certificate Vault (`/certificates`)**:
   - Folder-style category tabs (`Hackathons`, `Internships`, `Workshops & Training`, `Courses`, `Technical Events`, `Achievements & LOR`).
   - Search, year filter, and Grid/List toggle.
@@ -21,7 +22,8 @@ A modern, responsive, dark/light-mode developer portfolio built with **Next.js (
 ## Privacy & Security Notice
 
 > **Important:**
-> - Your original local folders `my document/` and `certificate/` are **gitignored** and excluded from version control so sensitive personal/government IDs are never pushed to GitHub or deployed publicly.
+> - Your original local folders `my document/`, `certificate/`, `Mypic/`, and `ppt/` are **gitignored** and excluded from version control so sensitive personal/government IDs and raw uncurated files are never pushed accidentally.
+> - Curated profile photos live in `public/images/profile/` and curated presentations live in `public/documents/presentations/`.
 > - Protected certificates and academic records are copied into `private-vault/` (outside `public/`), also gitignored.
 > - Never hardcode `VAULT_PASSWORD` in source code. Always configure it in `.env.local` (local) or Vercel Environment Variables (production).
 > - Please review the email address on your resume (`tejawinirakhunde06@gmail.com` vs `tejaswinirakhunde06@gmail.com`) in `src/data/profile.ts` before publishing.
@@ -54,6 +56,7 @@ src/
     certificates/page.tsx
     contact/page.tsx
     documents/page.tsx
+    presentations/page.tsx
     projects/
       page.tsx
       [slug]/page.tsx
@@ -80,6 +83,7 @@ src/
     achievements.ts
     certificates.ts
     documents.ts
+    presentations.ts
     profile.ts
     projects.ts
     skills.ts
@@ -89,9 +93,11 @@ src/
   types/
     portfolio.ts
 public/
-  documents/resume/           # Public ATS resume PDF
+  documents/
+    presentations/            # Curated PDF/PPTX decks shown on /presentations
+    resume/                   # Public ATS resume PDF
   images/
-    profile/                  # Drop your portrait here
+    profile/                  # Curated personal portraits (Hero, About, Gallery)
     projects/                 # Project thumbnails & screenshots
 private-vault/                # GITIGNORED — never publicly served!
   certificates/
@@ -152,9 +158,10 @@ All content is centralized in `src/data/`:
 - **Skills**: `src/data/skills.ts`
 - **Projects**: `src/data/projects.ts` (replace `githubUrl: null` / `liveUrl: null` placeholders when ready)
 - **Certificates**: `src/data/certificates.ts` (place PDFs/images in `private-vault/certificates/...`)
+- **Presentations**: `src/data/presentations.ts` (place PDFs/PPTXs in `public/documents/presentations/`)
 - **Documents**: `src/data/documents.ts`
 - **Achievements timeline**: `src/data/achievements.ts`
-- **Profile photo**: Replace `public/images/profile/avatar-placeholder.svg` with your headshot and update `avatarUrl` in `src/data/profile.ts`.
+- **Profile photos**: Swap images inside `public/images/profile/` and update `avatarUrl`, `aboutPhotoUrl`, and `photoGallery` in `src/data/profile.ts`.
 
 ## Supabase Setup (Required for Protected Files on Vercel)
 

@@ -35,6 +35,12 @@ export interface ProfileData {
   linkedinUrl: string;
   resumeUrl: string;
   avatarUrl: string;
+  aboutPhotoUrl: string;
+  photoGallery: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
   highlights: {
     label: string;
     value: string;
@@ -175,3 +181,27 @@ export interface AchievementItem {
 }
 
 export type VaultMode = "supabase" | "local" | "unconfigured";
+
+export type PresentationCategory =
+  | "Hackathons"
+  | "FinTech & Banking"
+  | "AI & Social Impact"
+  | "Cybersecurity & Safety"
+  | "Civic Tech & GovTech"
+  | "Academic & Specs";
+
+export interface PresentationItem {
+  id: string;
+  title: string;
+  topic: string;
+  category: PresentationCategory;
+  event?: string;
+  team?: string;
+  slideCount?: number;
+  description: string;
+  pdfUrl?: string;
+  pptxUrl?: string;
+  fileSizeLabel: string;
+  sourceFiles: string[];
+  needsReview?: boolean;
+}

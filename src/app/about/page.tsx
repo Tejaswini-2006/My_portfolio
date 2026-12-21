@@ -33,12 +33,14 @@ export default function AboutPage() {
         <div className="lg:col-span-4">
           <Reveal>
             <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-[#0f1623]">
-              <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-200/70 dark:border-slate-800">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200/70 dark:border-slate-800">
                 <Image
-                  src={profile.avatarUrl}
-                  alt={`${profile.name} portrait placeholder`}
+                  src={profile.aboutPhotoUrl}
+                  alt={`${profile.name} professional portrait`}
                   fill
-                  className="object-cover"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 340px"
+                  className="object-cover object-[50%_16%]"
                 />
               </div>
               <div className="mt-4 space-y-2 px-1 text-sm">
@@ -177,6 +179,43 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
+
+      {/* Curated Personal Photo Gallery */}
+      <section className="mt-16 border-t border-slate-200/80 pt-12 dark:border-slate-800/80">
+        <Reveal>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">
+            Gallery
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Profiles &amp; Snapshots
+          </h2>
+          <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">
+            Selected personal portraits curated from{" "}
+            <code className="font-mono text-xs">src/data/profile.ts</code>.
+          </p>
+        </Reveal>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {profile.photoGallery.map((photo, idx) => (
+            <Reveal key={photo.src} delay={idx * 0.06}>
+              <figure className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3 dark:border-slate-800 dark:bg-[#0f1623]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-slate-200/60 dark:border-slate-800">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-[50%_18%] transition-transform duration-500 hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="px-1 pt-3 pb-1 text-center font-mono text-xs text-slate-600 dark:text-slate-400">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

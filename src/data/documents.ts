@@ -78,14 +78,14 @@ export const documents: DocumentItem[] = [
   },
   {
     id: "presentations-placeholder",
-    title: "Presentations & Pitch Decks (Ready for Upload)",
+    title: "Presentations & Pitch Decks (Moved to /presentations)",
     category: "Presentations",
     description:
-      "Placeholder entry for hackathon pitch decks and seminar slide decks. Place files inside private-vault/documents/presentations/ and register in src/data/documents.ts.",
-    uploadDate: "Placeholder",
+      "All curated hackathon pitch decks, project presentations, and seminar PDFs/PPTXs are live on the dedicated Presentations page with inline preview and download.",
+    uploadDate: "2026-12-20",
     fileType: "pptx",
     mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    protected: true,
+    protected: false,
     isPlaceholder: true,
   },
   {
